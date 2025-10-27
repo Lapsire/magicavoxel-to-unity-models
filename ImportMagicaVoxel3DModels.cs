@@ -280,13 +280,13 @@ public class ImportMagicaVoxel3DModels : EditorWindow
     }
     private void SaveAsPrefabAsset(GameObject finalObject)
     {
-        // Save the new object
         finalObject.isStatic = Options.IsStatic;
-        PrefabUtility.SaveAsPrefabAsset(finalObject, Paths.PrefabPath);
         if (Options.IsScaled)
         {
             ImportScale(finalObject);
         }
+        // Save the new object
+        PrefabUtility.SaveAsPrefabAsset(finalObject, Paths.PrefabPath);
         SaveAndRefreshAssets();
         Debug.Log("The prefab has been imported.");
 
